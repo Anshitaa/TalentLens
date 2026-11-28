@@ -3,6 +3,15 @@
 > End-to-end ML + Data Engineering portfolio project.  
 > Predicts employee flight risk, explains decisions with SHAP, and answers HR policy questions via an LLM ReAct agent — all running in Docker Compose with a live React dashboard.
 
+
+![TalentLens architecture: ingest, store and features, model and governance, human and agent, serve](docs/images/architecture.png)
+
+| Workforce risk dashboard | Risk explorer | Model governance |
+|---|---|---|
+| ![Dashboard](docs/images/dashboard.png) | ![Risk explorer](docs/images/risk-explorer.png) | ![Governance](docs/images/governance.png) |
+
+Interactive walkthrough of every stage: [anshitabhardwaj.vercel.app/systems](https://anshitabhardwaj.vercel.app/systems#talentlens)
+
 ---
 
 ## What It Does
