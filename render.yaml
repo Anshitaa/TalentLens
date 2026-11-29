@@ -1,15 +1,14 @@
+# Public read-only demo API (Render free tier). Database: Neon free Postgres.
 services:
   - type: web
     name: talentlens-api
     runtime: docker
-    dockerfilePath: ./api/Dockerfile
+    dockerfilePath: ./api/Dockerfile.demo
     dockerContext: .
     plan: free
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        sync: false          # Set manually in Render dashboard (paste Neon connection string)
-      - key: GEMINI_API_KEY
-        sync: false          # Optional — enables the AI agent chat feature
-      - key: PYTHONUNBUFFERED
-        value: "1"
+        sync: false          # Neon connection string, pasted in the Render dashboard
+      - key: ALLOWED_ORIGINS
+        value: https://talentlens-demo.vercel.app,https://anshitabhardwaj.vercel.app

@@ -17,7 +17,8 @@ export default function Dashboard() {
       .then(([s, t, d]) => { setSummary(s); setTop(t); setByDept(d); })
       .catch(e => setErr(e.message));
 
-    const wsBase = import.meta.env.VITE_WS_BASE_URL ?? "ws://127.0.0.1:8000";
+    const apiOrigin = new URL(import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1").origin;
+    const wsBase = import.meta.env.VITE_WS_BASE_URL ?? apiOrigin.replace(/^http/, "ws");
     const socket = new WebSocket(`${wsBase}/ws/dashboard`);
     socket.onmessage = e => { try { setLive(JSON.parse(e.data)); } catch {} };
     socket.onerror = () => {};

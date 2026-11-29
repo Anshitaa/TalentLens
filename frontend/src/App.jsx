@@ -6,6 +6,8 @@ import ModelGovernance from "./pages/ModelGovernance";
 import HiringFunnel from "./pages/HiringFunnel";
 import AgentChatbot from "./pages/AgentChatbot";
 
+const DEMO = import.meta.env.VITE_DEMO_MODE === "1";
+
 const NAV = [
   { to: "/",           label: "Dashboard",     Icon: LayoutDashboard },
   { to: "/risk",       label: "Risk Explorer", Icon: TrendingUp       },
@@ -40,10 +42,18 @@ export default function App() {
             ))}
           </div>
           <div style={{ padding:"12px 20px 16px", borderTop:"1px solid #27272a" }}>
-            <div style={{ fontSize:10, color:"#3f3f46", fontWeight:500, textTransform:"uppercase", letterSpacing:"0.8px" }}>Phase 6 — Live</div>
+            <div style={{ fontSize:10, color:"#3f3f46", fontWeight:500, textTransform:"uppercase", letterSpacing:"0.8px" }}>{DEMO ? "Read-only demo" : "Phase 6 · Live"}</div>
           </div>
         </nav>
         <main style={{ flex:1, overflow:"auto", padding:"28px 32px", background:"#09090b" }}>
+          {DEMO && (
+            <div style={{ marginBottom:20, padding:"10px 14px", borderRadius:8, border:"1px solid #3f3f46", background:"#18181b", fontSize:12.5, color:"#a1a1aa", lineHeight:1.5 }}>
+              Public read-only demo on synthetic data. The API runs on free hosting that sleeps when idle, so the first load can take up to a minute. The AI agent and HITL overrides are turned off here.{" "}
+              <a href="https://github.com/Anshitaa/TalentLens" target="_blank" rel="noreferrer" style={{ color:"#c4b5fd" }}>Source on GitHub</a>
+              {" · "}
+              <a href="https://anshitabhardwaj.vercel.app/systems" style={{ color:"#c4b5fd" }}>Back to portfolio</a>
+            </div>
+          )}
           <Routes>
             <Route path="/"           element={<Dashboard />} />
             <Route path="/risk"       element={<RiskExplorer />} />

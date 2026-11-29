@@ -1,0 +1,19 @@
+# Slim image for the public read-only demo on Render's free tier.
+# Build from the repo root:  docker build -f api/Dockerfile.demo -t talentlens-demo .
+FROM python:3.11-slim
+
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    TALENTLENS_DEMO_MODE=1
+
+COPY api/requirements-demo.txt .
+RUN pip install --no-cache-dir -r requirements-demo.txt
+
+COPY api api
+
+RUN useradd -m appuser
+USER appuser
+
+# Render injects PORT; one worker keeps memory inside the 512 MB free instance.
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

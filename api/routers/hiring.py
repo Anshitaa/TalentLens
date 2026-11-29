@@ -28,7 +28,7 @@ def get_hiring_funnel(db=Depends(get_db)):
                     COUNT(*) FILTER (WHERE days_to_screen IS NOT NULL)    AS reached_screen,
                     COUNT(*) FILTER (WHERE days_to_interview IS NOT NULL) AS reached_interview,
                     COUNT(*) FILTER (WHERE days_to_offer IS NOT NULL)     AS reached_offer,
-                    COUNT(*) FILTER (WHERE outcome = 'Hired')             AS hired,
+                    COUNT(*) FILTER (WHERE lower(outcome) = 'hired')             AS hired,
                     ROUND(AVG(days_to_screen)::numeric, 1)    AS avg_days_to_screen,
                     ROUND(AVG(days_to_interview)::numeric, 1) AS avg_days_to_interview,
                     ROUND(AVG(days_to_offer)::numeric, 1)     AS avg_days_to_offer,
@@ -90,7 +90,7 @@ def get_hiring_summary(db=Depends(get_db)):
                 """
                 SELECT
                     COUNT(*)                                          AS total_candidates,
-                    COUNT(*) FILTER (WHERE outcome = 'Hired')        AS total_hired,
+                    COUNT(*) FILTER (WHERE lower(outcome) = 'hired')        AS total_hired,
                     ROUND(AVG(days_to_close)::numeric, 1)            AS avg_days_to_close,
                     ROUND(AVG(days_to_screen)::numeric, 1)           AS avg_days_to_screen,
                     ROUND(AVG(days_to_interview)::numeric, 1)        AS avg_days_to_interview,

@@ -6,6 +6,7 @@ import os
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from api.demo import DEMO_MODE, DISABLED_MSG
 from api.dependencies import get_db
 from api.schemas.agent import ChatRequest, ChatResponse
 
@@ -54,6 +55,9 @@ def chat(body: ChatRequest):
     Send a message to the ReAct agent and receive a response.
     Default provider is 'gemini' (free tier). Also supports 'anthropic', 'openai', 'local'.
     """
+    if DEMO_MODE:
+        return ChatResponse(response=DISABLED_MSG, tool_calls_used=[])
+
     provider = body.provider.lower()
 
     env_var = _KEY_ENV_VARS.get(provider)
@@ -93,6 +97,9 @@ def narrate_risk(employee_id: str, db=Depends(get_db)):
     Calls llm.risk_narrator.narrate_risk() if available.
     Requires ANTHROPIC_API_KEY to be set.
     """
+    if DEMO_MODE:
+        return {"employee_id": employee_id, "narration": DISABLED_MSG}
+
     if not os.getenv("GEMINI_API_KEY") and not os.getenv("ANTHROPIC_API_KEY"):
         return {
             "employee_id": employee_id,

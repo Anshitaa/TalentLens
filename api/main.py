@@ -46,8 +46,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],       # Open for local React dev; tighten in production
-    allow_credentials=True,
+    allow_origins=[o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",")],
+    allow_credentials=os.getenv("ALLOWED_ORIGINS", "*") != "*",
     allow_methods=["*"],
     allow_headers=["*"],
 )

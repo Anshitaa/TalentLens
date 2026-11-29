@@ -4,6 +4,8 @@ Models router — MLflow run summaries and fairness metrics.
 
 from fastapi import APIRouter, HTTPException
 
+from api.demo import DEMO_MODE, model_runs_snapshot
+
 router = APIRouter(prefix="/models", tags=["models"])
 
 # Attempt to import MLflow; degrade gracefully if unavailable.
@@ -28,6 +30,8 @@ def get_model_runs():
     Return a summary of the last 10 MLflow runs across all experiments,
     reading the local mlruns/ directory directly via MlflowClient.
     """
+    if DEMO_MODE:
+        return model_runs_snapshot()
     if not _MLFLOW_AVAILABLE:
         return {
             "error": "module not available",

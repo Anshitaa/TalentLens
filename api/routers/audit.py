@@ -3,6 +3,7 @@ Audit router — HITL overrides and drift reports.
 """
 
 import psycopg2
+from api.demo import DEMO_MODE, DISABLED_MSG
 from fastapi import APIRouter, Depends, HTTPException
 
 from api.dependencies import get_db
@@ -26,6 +27,8 @@ def submit_hitl_override(body: OverrideRequest, db=Depends(get_db)):
     Calls ml.governance.hitl_workflow.submit_override() which writes to
     audit.hitl_overrides and audit.active_learning_labels.
     """
+    if DEMO_MODE:
+        raise HTTPException(status_code=403, detail=DISABLED_MSG)
     if not _HITL_AVAILABLE:
         return {
             "error": "module not available",
